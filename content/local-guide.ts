@@ -31,7 +31,7 @@ export interface GuidePlace {
   mapLabel?: string;
   /** Short host-written note. */
   note: string;
-  /** Optional personal tip from Ellen and Tom. */
+  /** Optional personal tip from the hosts. */
   hostTip?: string;
 }
 

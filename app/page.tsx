@@ -8,7 +8,7 @@ import {
   WalksStrip,
 } from '../components/home-sections';
 import { breakfastSections } from '../content/breakfast';
-import { business } from '../content/business';
+import { business, headline, hosts, introduction, showLocalGuide } from '../content/business';
 import { guidePlaces } from '../content/local-guide';
 import { rooms } from '../content/rooms';
 import { absoluteUrl } from '../lib/paths';
@@ -30,20 +30,18 @@ export default function HomePage() {
   return (
     <>
       <HomeHero>
-        <HomeHero.Kicker>Bed &amp; breakfast · Bibury</HomeHero.Kicker>
-        <HomeHero.Heading>
-          A stone cottage, a honeysuckle door and breakfast from our own hens.
-        </HomeHero.Heading>
-        <HomeHero.Intro>
-          Four quiet rooms in a 17th-century Cotswold-stone cottage, two minutes’ walk from
-          Arlington Row and the River Coln.
-        </HomeHero.Intro>
+        <HomeHero.Kicker>
+          Bed &amp; breakfast{business.address?.addressLocality && ` · ${business.address.addressLocality}`}
+        </HomeHero.Kicker>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Intro>{introduction}</HomeHero.Intro>
         <HomeHero.Actions>
           <HomeHero.PrimaryCta>Enquire about dates</HomeHero.PrimaryCta>
           <HomeHero.SecondaryCta>See the rooms</HomeHero.SecondaryCta>
         </HomeHero.Actions>
         <HomeHero.TimesLine>
-          Check-in from 3pm · Breakfast till 9:30 (10:00 weekends)
+          Check-in from {business.times.checkIn} · Breakfast {business.times.breakfastWeekday}
+          {' ('}{business.times.breakfastWeekend} weekends)
         </HomeHero.TimesLine>
       </HomeHero>
 
@@ -64,8 +62,8 @@ export default function HomePage() {
 
       <HostsNote
         kicker="From the kitchen table"
-        heading="A note from Ellen & Tom"
-        signature="Ellen & Tom"
+        heading={`A note from ${hosts || 'your hosts'}`}
+        signature={hosts}
       >
         <p>
           We moved into Honeysuckle Cottage twelve autumns ago, lured by the quiet of the Coln
@@ -80,21 +78,22 @@ export default function HomePage() {
         </p>
       </HostsNote>
 
-      <WalksStrip
-        kicker="Out of the gate"
-        heading="Walks from the door"
-        linkLabel="See the full local guide"
-        places={doorWalks}
-        allPlaces={guidePlaces}
-      />
+      {showLocalGuide && (
+        <WalksStrip
+          kicker="Out of the gate"
+          heading="Walks from the door"
+          linkLabel="See the full local guide"
+          places={doorWalks}
+          allPlaces={guidePlaces}
+        />
+      )}
 
       <FindingUsSection
-        kicker="Finding us"
-        heading="The Street, Bibury"
-        ctaHeading="Thinking of a few nights in the Cotswolds?"
+        kicker={business.address ? 'Finding us' : 'Contact'}
+        heading={business.address?.addressLocality || (business.address ? 'Our address' : 'Get in touch')}
+        ctaHeading="Thinking of staying a few nights?"
         ctaText="Tell us your preferred dates and room. We reply personally by email with availability and the price—your room is only booked once we’ve confirmed in writing."
         ctaLabel="Enquire about dates"
-        business={business}
       />
 
       <script

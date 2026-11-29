@@ -18,7 +18,8 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 ## Structure and content
 
 File ownership for Honeysuckle Cottage B&B:
-- `content/business.ts` — shared business details, address, directions, check-in/out & breakfast times, daily phone hours and enquiry guidance.
+- `content/business.ts` — setup literals for the headline, introduction, hosts, contact details, postal address and phone hours. This file also contains directions, cottage times and enquiry guidance.
+- `site.config.json` — setup values for the name, search description and time zone.
 - `content/rooms.ts` — the four rooms (`pricePerNightGBP`, `openForEnquiries`, features) and shared amenities.
 - `content/breakfast.ts` — breakfast sections, dishes, supplements, dietary marks, `available` and `seasonal` flags.
 - `content/local-guide.ts` — numbered pins (`mapPin`; on-foot places add `mapX`/`mapY` percentages on the painted map in `public/map/` and optional `mapLabel`), distances, notes and host tips.
@@ -33,9 +34,9 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
+fields, prices, availability and references with item-specific failures. Rename in
 site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
-jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
+jamstacks.siteId/cdnUrl and optional provisioningId. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

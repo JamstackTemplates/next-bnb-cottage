@@ -1,0 +1,30 @@
+{
+  "domain": "alder-eglantine.example",
+  "values": {
+    "name": "Alder & Églantine B&B",
+    "timeZone": "America/Halifax",
+    "description": "An intimate inn with homemade pastries, reading nooks and a porch for watching the boats. Ask about a weekend stay.",
+    "headline": "Slow down by the harbour. Wake up to something warm from the oven.",
+    "introduction": "Follow the harbour lights to four airy guest rooms. Come down for fresh scones and a pot of tea before exploring the shore.",
+    "hosts": "Anaïs & Jules Roy",
+    "email": "welcome@alder-eglantine.example",
+    "phone": "+1 902 555 0148",
+    "address": {
+      "streetAddress": "68 Harbour View Lane, Carriage House",
+      "addressLocality": "Chester",
+      "postalTown": "",
+      "addressRegion": "Nouvelle-Écosse",
+      "postalCode": "B0J 1J0",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "10:00–16:30",
+      "tuesday": "10:00–16:30",
+      "wednesday": "11:00–18:00",
+      "thursday": "11:00–18:00",
+      "friday": "09:00–15:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

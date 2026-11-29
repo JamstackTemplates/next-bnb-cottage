@@ -1,4 +1,18 @@
-import { DAYS, type OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours } from '../lib/hours.ts';
+
+export const headline: string = "A stone cottage, a honeysuckle door and breakfast from our own hens.";
+export const introduction = "Four quiet rooms in a 17th-century Cotswold-stone cottage, two minutes’ walk from Arlington Row and the River Coln.";
+export const publicEmail = "stay@honeysucklecottage.example";
+export const publicPhone: string = "+44 1632 960418";
+export const hosts: string = "Ellen & Tom Marlow";
+
+// Street, locality, postal town, region, postcode and country, separated by tabs.
+export const postalAddress: string = "Honeysuckle Cottage, The Street\tBibury\tCirencester\tGloucestershire\tGL7 5NJ\tGB";
+export const phoneSchedule: string = "Mo-Su 08:00–20:00";
+
+export const showLocalGuide: boolean = true;
+export const shareImage = { path: 'og.png', width: 1200, height: 630 };
 
 export interface PostalAddress {
   /** Building or cottage name and street line. */
@@ -7,7 +21,7 @@ export interface PostalAddress {
   addressLocality: string;
   /** County or region. */
   addressRegion: string;
-  /** UK postcode. */
+  /** Postcode or ZIP code. */
   postalCode: string;
   /** ISO 3166-1 alpha-2 country code. */
   addressCountry: string;
@@ -30,66 +44,34 @@ export interface CottageTimes {
   closedNote: string;
 }
 
-export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Short wordmark name displayed in the header. */
-  shortName: string;
-  /** Short subtitle beside the wordmark. */
-  placeLine: string;
-  /** Hosts' names. */
-  hosts: string;
-  /** Short headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by fallback metadata and schema. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
-  email: string;
-  /** Public UK display telephone number (Ofcom drama range). */
-  phone: string;
-  /** International telephone format for schema.org and tel: links. */
-  phoneSchema: string;
-  /** Cottage postal address. */
-  address: PostalAddress;
-  /** Short directions summary referencing Arlington Row and the River Coln. */
-  directionsSummary: string;
-  /** Check-in, check-out, breakfast and seasonal closure details. */
-  times: CottageTimes;
-  /** Daily phone-line hours (same-day intervals only) used by OpenBadge. */
-  phoneHours: readonly OpeningHours[];
-  /** Contact copy; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** Plain-text introduction; enquiries only, confirmed in writing. */
-    introduction: string;
-    /** Guidance checklist for the message box, not additional form inputs. */
-    usefulToInclude: string[];
+function readAddress(value: string): PostalAddress | null {
+  if (!value) return null;
+  const [streetAddress = '', addressLocality = '', postalTown = '', addressRegion = '', postalCode = '', addressCountry = ''] = value.split('\t');
+  const country = addressCountry
+    ? new Intl.DisplayNames(['en'], { type: 'region' }).of(addressCountry)
+    : '';
+  const regionAndPostcode = [addressRegion, postalCode].filter(Boolean).join(' ');
+  return {
+    streetAddress, addressLocality, addressRegion, postalCode, addressCountry,
+    formatted: [streetAddress, addressLocality, postalTown, regionAndPostcode, country]
+      .filter(Boolean).join(', '),
   };
 }
 
-export const business: Business = {
-  name: 'Honeysuckle Cottage B&B',
-  shortName: 'Honeysuckle Cottage',
-  placeLine: 'B&B · Bibury',
-  hosts: 'Ellen & Tom Marlow',
-  tagline: 'A stone cottage, a honeysuckle door and breakfast from our own hens.',
-  introduction:
-    'A four-room Cotswold-stone B&B in Bibury with cooked breakfasts, garden rooms and walks from the door. Enquire about dates.',
-  email: 'stay@honeysucklecottage.example',
-  phone: '01632 960418',
-  phoneSchema: '+44 1632 960418',
-  address: {
-    streetAddress: 'Honeysuckle Cottage, The Street, Bibury',
-    addressLocality: 'Cirencester',
-    addressRegion: 'Gloucestershire',
-    postalCode: 'GL7 5NJ',
-    addressCountry: 'GB',
-    formatted:
-      'Honeysuckle Cottage, The Street, Bibury, Cirencester, Gloucestershire GL7 5NJ, United Kingdom',
-  },
-  directionsSummary:
-    'Turn onto The Street beside the River Coln bridge. We are the honey-stone cottage with the green stable door, two minutes’ walk upstream from Arlington Row. Pull straight onto the gravel behind the low drystone wall.',
+const address = readAddress(postalAddress);
+const location = [address?.addressLocality, address?.addressRegion].filter(Boolean).join(', ');
+
+export const business = {
+  name: config.name,
+  description: config.description,
+  shortName: config.name.replace(/\s+B&B$/i, ''),
+  location,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  phoneHref: publicPhone ? `tel:${publicPhone.replace(/[^\d+]/g, '')}` : '',
+  address,
+  directionsSummary: "Turn onto The Street beside the River Coln bridge. We are the honey-stone cottage with the green stable door, two minutes’ walk upstream from Arlington Row. Pull straight onto the gravel behind the low drystone wall.",
   times: {
     checkIn: '15:00',
     checkInEnd: '19:30',
@@ -97,8 +79,8 @@ export const business: Business = {
     breakfastWeekday: '08:00–09:30',
     breakfastWeekend: '08:30–10:00',
     closedNote: 'Open all year except 23–27 December.',
-  },
-  phoneHours: DAYS.map((day) => ({ day, opens: '08:00', closes: '20:00' })),
+  } satisfies CottageTimes,
+  phoneHours: parseOpeningHours(phoneSchedule),
   enquiries: {
     title: 'Enquire about dates',
     introduction:

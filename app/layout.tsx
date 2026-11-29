@@ -9,12 +9,12 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
+import { business, shareImage } from '../content/business';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
 const metaDescription = site.description || business.introduction;
-const ogImage = site.url ? `${site.url}/og.png` : undefined;
+const ogImage = site.url ? `${site.url}/${shareImage.path}` : undefined;
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description: metaDescription,
-    ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: 'Honeysuckle Cottage B&B in Bibury, Cotswolds' }] } : {}),
+    ...(ogImage ? { images: [{ url: ogImage, width: shareImage.width, height: shareImage.height, alt: business.name }] } : {}),
   },
   twitter: {
     card: 'summary_large_image',

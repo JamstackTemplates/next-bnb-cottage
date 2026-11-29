@@ -8,6 +8,7 @@ import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
 import { TimeZoneNote } from '../../components/time-zone-note';
 import { business } from '../../content/business';
+import { dailyPhoneHours } from '../../lib/hours';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const hasPhoneHours = business.phoneHours.length > 0;
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
 
   return (
@@ -79,7 +81,7 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-5">
                   <a
-                    className="button"
+                    className="button wrap-anywhere"
                     href={`mailto:${business.email}?subject=Enquiry%20about%20dates`}
                   >
                     Email {business.email}
@@ -96,10 +98,10 @@ export default function ContactPage() {
 
         {/* Email, phone, phone-line badge, time-zone note, directions & map */}
         <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+          <div className={`space-y-6 ${business.address ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
             <div>
               <p className="kicker">Direct contact</p>
-              <h2 className="mt-2 font-display text-3xl text-ink">Email &amp; telephone</h2>
+              <h2 className="mt-2 font-display text-3xl text-ink">{business.phone ? 'Email & telephone' : 'Email'}</h2>
               <p className="mt-4">
                 <a className="text-link text-lg wrap-anywhere" href={`mailto:${business.email}`}>
                   {business.email}
@@ -110,41 +112,58 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="border-t border-line pt-5">
-              <p className="text-lg text-ink">
-                <a
-                  className="text-link"
-                  href={`tel:${business.phoneSchema.replace(/[^\d+]/g, '')}`}
-                >
-                  {business.phone}
-                </a>
-              </p>
-              <div className="mt-2.5">
-                <OpenBadge hours={business.phoneHours} />
+            {business.phone && (
+              <div className="border-t border-line pt-5">
+                <p className="text-lg text-ink">
+                  <a className="text-link" href={business.phoneHref}>
+                    {business.phone}
+                  </a>
+                </p>
+                {hasPhoneHours && (
+                  <>
+                    <div className="mt-2.5">
+                      <OpenBadge hours={business.phoneHours} />
+                    </div>
+                    {!dailyPhoneHours(business.phoneHours) && (
+                      <dl className="mt-3 max-w-xs space-y-1 text-sm text-muted" aria-label="Phone hours">
+                        {business.phoneHours.map(({ day, opens, closes }) => (
+                          <div key={day} className="flex justify-between gap-4">
+                            <dt>{day}</dt>
+                            <dd>{opens && closes ? `${opens}–${closes}` : 'Closed'}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <TimeZoneNote />
+                  </>
+                )}
               </div>
-              <TimeZoneNote />
-            </div>
+            )}
 
-            <div className="border-t border-line pt-5">
-              <h3 className="font-display text-2xl text-ink">Finding the cottage</h3>
-              <address className="mt-2 not-italic text-sm text-ink">
-                {business.address.formatted}
-              </address>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {business.directionsSummary}
-              </p>
-              <p className="mt-2 text-xs text-muted">{business.times.closedNote}</p>
-            </div>
+            {business.address && (
+              <div className="border-t border-line pt-5">
+                <h3 className="font-display text-2xl text-ink">Finding the cottage</h3>
+                <address className="mt-2 not-italic text-sm text-ink">
+                  {business.address.formatted}
+                </address>
+                {business.directionsSummary && (
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{business.directionsSummary}</p>
+                )}
+                <p className="mt-2 text-xs text-muted">{business.times.closedNote}</p>
+              </div>
+            )}
           </div>
 
-          <div className="rounded-ui border-4 border-stone bg-stone p-1.5 shadow-[4px_4px_0_var(--ink)] lg:col-span-7">
-            <div className="border-2 border-ink bg-surface">
-              <GoogleMap
-                address={business.address.formatted}
-                title="Map to Honeysuckle Cottage, The Street, Bibury"
-              />
+          {business.address && (
+            <div className="rounded-ui border-4 border-stone bg-stone p-1.5 shadow-[4px_4px_0_var(--ink)] lg:col-span-7">
+              <div className="border-2 border-ink bg-surface">
+                <GoogleMap
+                  address={business.address.formatted}
+                  title={`Map to ${business.name}`}
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import {
-  PHONE_LINE_NEUTRAL,
+  phoneHoursLabel,
   phoneLineStatus,
   type OpeningHours,
   type PhoneLineStatus,
@@ -12,7 +12,7 @@ import { site } from '../lib/site';
 /**
  * Phone-line availability badge.
  * Renders neutral static copy during SSR / no-JS; computes live status in the
- * configured IANA business time zone (Europe/London) in the browser and refreshes every minute.
+ * configured IANA business time zone in the browser and refreshes every minute.
  */
 export function OpenBadge({
   hours,
@@ -23,7 +23,7 @@ export function OpenBadge({
 }) {
   const [status, setStatus] = useState<PhoneLineStatus>({
     open: null,
-    label: PHONE_LINE_NEUTRAL,
+    label: phoneHoursLabel(hours),
   });
 
   useEffect(() => {

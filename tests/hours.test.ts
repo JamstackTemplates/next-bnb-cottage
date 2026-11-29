@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
 import {
   DAYS,
-  PHONE_LINE_NEUTRAL,
+  parseOpeningHours,
+  phoneHoursLabel,
   openingLabel,
   phoneLineStatus,
   validateHours,
@@ -45,13 +45,14 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
 });
 
 test('cottage phone-line boundaries in Europe/London including March & October BST transitions', () => {
-  const phone = (iso: string) => phoneLineStatus(business.phoneHours, 'Europe/London', new Date(iso));
+  const phoneHours = parseOpeningHours('Mo-Su 08:00–20:00');
+  const phone = (iso: string) => phoneLineStatus(phoneHours, 'Europe/London', new Date(iso));
 
   // Winter (GMT = UTC): 07:59 closed, 08:00 open, 19:59 open, 20:00 closed
-  assert.deepEqual(phone('2026-01-15T07:59:00Z'), { open: false, label: 'Phone line opens at 8am — email any time' });
+  assert.deepEqual(phone('2026-01-15T07:59:00Z'), { open: false, label: 'Phone line opens today at 08:00 · email any time' });
   assert.deepEqual(phone('2026-01-15T08:00:00Z'), { open: true, label: 'Phone answered now' });
   assert.deepEqual(phone('2026-01-15T19:59:00Z'), { open: true, label: 'Phone answered now' });
-  assert.deepEqual(phone('2026-01-15T20:00:00Z'), { open: false, label: 'Phone line opens at 8am — email any time' });
+  assert.deepEqual(phone('2026-01-15T20:00:00Z'), { open: false, label: 'Phone line opens Friday at 08:00 · email any time' });
 
   // Last Sunday of March 2026 (29 March): clocks spring forward at 01:00 UTC -> BST (UTC+1)
   // 07:59 BST = 06:59Z, 08:00 BST = 07:00Z, 19:59 BST = 18:59Z, 20:00 BST = 19:00Z
@@ -67,8 +68,20 @@ test('cottage phone-line boundaries in Europe/London including March & October B
   assert.equal(phone('2026-10-25T20:00:00Z').open, false);
 
   // Missing or invalid time zone falls back to neutral text
-  assert.deepEqual(phoneLineStatus(business.phoneHours, '', new Date('2026-01-15T12:00:00Z')), {
+  assert.deepEqual(phoneLineStatus(phoneHours, '', new Date('2026-01-15T12:00:00Z')), {
     open: null,
-    label: PHONE_LINE_NEUTRAL,
+    label: phoneHoursLabel(phoneHours),
   });
+});
+
+test('setup phone schedules support different hours, closed days and an omitted schedule', () => {
+  const schedule = parseOpeningHours('Mo 10:00–16:30; We 11:00–18:00; Fr 09:00–15:00');
+  assert.deepEqual(schedule[0], { day: 'Monday', opens: '10:00', closes: '16:30' });
+  assert.deepEqual(schedule[6], { day: 'Sunday' });
+  assert.equal(phoneHoursLabel(schedule), 'Phone hours vary by day');
+  assert.deepEqual(phoneLineStatus(schedule, 'America/Halifax', new Date('2026-01-17T14:00Z')), {
+    open: false,
+    label: 'Phone line opens Monday at 10:00 · email any time',
+  });
+  assert.deepEqual(parseOpeningHours(''), []);
 });

@@ -1,0 +1,513 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your property and what guests can expect.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "hosts": {
+        "type": "string",
+        "title": "Public host names",
+        "maxLength": 100,
+        "description": "Used in the homepage note and on enquiry pages."
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        },
+        "description": "Include your country code for international guests."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on your website and used for directions and Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Village, town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "postalTown": {
+            "type": "string",
+            "title": "Postal town (if different)",
+            "maxLength": 100
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "GB"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Phone hours",
+        "description": "Set the hours you answer the phone. Leave a day blank if the phone line is closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/breakfast/page.tsx": "e4b89df7f52c8207c835618478b3b6e4b6fdc85ecc3ab444cb376ce0ac087878",
+    "app/page.tsx": "617b2f2e6e7caef8d49d05d66f182a8a010d853047fa1edc5c252333d028ae8d",
+    "app/rooms/page.tsx": "11452088dc4572be2fe6a711fc42e5d3b6e812a6f64c270cd7beeb1975f10666",
+    "content/breakfast.ts": "aeb38a244b5eec1572b8991771458bdfc793b6d9d568024fa5737ec238a576e7",
+    "content/business.ts": "45e13c5a58fd7c965cbb0a11cfe2b122b68a85c1eb0ba39c62cd0d523284c36c",
+    "content/house-rules.ts": "a522e3fc5cd91204e5cc51d6983b031105258b3c22f1a656be292fbab74e62f1",
+    "content/rooms.ts": "8e65fdf87befbe4f1a17d432242f6b2d0a590e65b868a2e838061d459522c048",
+    "site.config.json": "32af58429c50c8e6f881713bea7338e35b2c844dc534939adbc1f6c1db87ac8f"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"A stone cottage, a honeysuckle door and breakfast from our own hens.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Four quiet rooms in a 17th-century Cotswold-stone cottage, two minutes’ walk from Arlington Row and the River Coln.\"",
+      "format": "tsValue"
+    },
+    "hosts": {
+      "file": "content/business.ts",
+      "find": "\"Ellen & Tom Marlow\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"stay@honeysucklecottage.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+44 1632 960418\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Honeysuckle Cottage, The Street\\tBibury\\tCirencester\\tGloucestershire\\tGL7 5NJ\\tGB\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<streetAddress>[^\\t]+)\\t(?<addressLocality>[^\\t]+)\\t(?<postalTown>[^\\t]+)\\t(?<addressRegion>[^\\t]+)\\t(?<postalCode>[^\\t]+)\\t(?<addressCountry>[^\\t]+)",
+        "fields": {
+          "streetAddress": "streetAddress",
+          "addressLocality": "addressLocality",
+          "postalTown": "postalTown",
+          "addressRegion": "addressRegion",
+          "postalCode": "postalCode",
+          "addressCountry": "addressCountry"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.postalTown"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.postalTown",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Su 08:00–20:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Su (?<daily>\\d{2}:\\d{2}–\\d{2}:\\d{2})",
+        "fields": {
+          "monday": "daily",
+          "tuesday": "daily",
+          "wednesday": "daily",
+          "thursday": "daily",
+          "friday": "daily",
+          "saturday": "daily",
+          "sunday": "daily"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Four quiet rooms in a 17th-century Cotswold-stone cottage, two minutes’ walk from Arlington Row and the River Coln.\"",
+      "format": "tsValue",
+      "replace": "Settle into one of our four rooms and join us for a cooked breakfast in the morning."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Turn onto The Street beside the River Coln bridge. We are the honey-stone cottage with the green stable door, two minutes’ walk upstream from Arlington Row. Pull straight onto the gravel behind the low drystone wall.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "export const showLocalGuide: boolean = true;",
+      "replace": "export const showLocalGuide: boolean = false;"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "{ path: 'og.png', width: 1200, height: 630 }",
+      "replace": "{ path: 'hero-light.webp', width: 1600, height: 1194 }"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "address",
+        "hosts"
+      ],
+      "file": "app/page.tsx",
+      "find": "        <p>\n          We moved into Honeysuckle Cottage twelve autumns ago, lured by the quiet of the Coln\n          valley once the afternoon coaches have gone home. In the early morning you hear the river\n          over the weir, the jackdaws in the old dovecote and our six hens waiting by the orchard\n          gate.\n        </p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "bread from the Cirencester baker and dry-cured bacon from the valley farm shop",
+      "format": "jsxText",
+      "replace": "fresh bread and dry-cured bacon"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/rooms/page.tsx",
+      "find": "'Four individual rooms under one 17th-century Cotswold stone roof in Bibury, including a ground-floor dog-friendly Garden Room and a family Orchard Room.'",
+      "replace": "'Four individual guest rooms, including a ground-floor dog-friendly Garden Room and a family Orchard Room.'"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/breakfast/page.tsx",
+      "find": "'Cooked breakfasts in our garden room with eggs from our own hens, pastries from the Cirencester baker and dry-cured valley bacon.'",
+      "replace": "'Cooked breakfasts in our garden room with eggs, warm pastries and dry-cured bacon.'"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/breakfast/page.tsx",
+      "find": "2. The Cirencester baker",
+      "format": "jsxText",
+      "replace": "2. The local bakery"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/breakfast/page.tsx",
+      "find": "neighbouring Gloucestershire farms.",
+      "format": "jsxText",
+      "replace": "nearby farms."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/breakfast.ts",
+      "find": "Cotswold blossom honey",
+      "replace": "blossom honey"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/breakfast.ts",
+      "find": "Warm pastries from the Cirencester baker",
+      "replace": "Warm pastries from the local bakery"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/house-rules.ts",
+      "find": "one last walk along the Coln.",
+      "replace": "one last walk before you leave."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/rooms.ts",
+      "find": "Lavender toiletries from a Cotswold farm",
+      "replace": "Lavender toiletries"
+    }
+  ]
+}

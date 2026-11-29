@@ -1,4 +1,5 @@
 import type { BreakfastSection } from '../content/breakfast';
+import { business } from '../content/business';
 import { MenuCardVignette } from './art/breakfast-art';
 import { DietaryRoundel } from './art/icons';
 
@@ -16,7 +17,7 @@ export function BreakfastMenuCard({
       <div className="stitched-border px-5 py-8 sm:px-10 sm:py-11">
         <MenuCardVignette />
         <p className="mt-2 text-center font-sc text-xs tracking-[0.18em] text-muted">
-          HONEYSUCKLE COTTAGE · BIBURY
+          {business.shortName}{business.address?.addressLocality && ` · ${business.address.addressLocality}`}
         </p>
         <h2 className="mt-1 text-center font-display text-[clamp(2rem,4vw,2.75rem)] text-ink">
           Morning Menu

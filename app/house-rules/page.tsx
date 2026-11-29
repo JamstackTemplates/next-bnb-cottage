@@ -7,6 +7,7 @@ import {
 } from '../../components/art/sampler-art';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business, hosts } from '../../content/business';
 import {
   RULE_GROUPS,
   houseRuleNotes,
@@ -18,7 +19,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'House rules',
   description:
-    'Check-in and check-out times, dogs, children, step-free access and how staying enquiries work at Honeysuckle Cottage B&B.',
+    `Check-in and check-out times, dogs, children, step-free access and how staying enquiries work at ${business.name}.`,
   alternates: { canonical: absoluteUrl('/house-rules/') },
 };
 
@@ -42,7 +43,7 @@ export default function HouseRulesPage() {
               <div className="my-5">
                 <SamplerCottageMotif />
                 <h2 className="mt-2 text-center font-display text-3xl text-ink">
-                  Honeysuckle Cottage Sampler
+                  {business.shortName} Sampler
                 </h2>
               </div>
 
@@ -75,7 +76,7 @@ export default function HouseRulesPage() {
               </div>
 
               <div className="mt-9">
-                <SamplerAlphabetBand text="1 2 3 4 5 6 7 8 9 0 · BIBURY · GLOUCESTERSHIRE" />
+                <SamplerAlphabetBand text={['1 2 3 4 5 6 7 8 9 0', business.address?.addressLocality, business.address?.addressRegion].filter(Boolean).join(' · ').toUpperCase()} />
               </div>
             </div>
           </div>
@@ -125,8 +126,8 @@ export default function HouseRulesPage() {
               </span>
               <h3 className="mt-3 font-display text-2xl text-ink">We reply by email</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Ellen or Tom writes back with availability, the exact nightly price and answers to
-                any questions.
+                {hosts ? `You’ll hear from ${hosts} with` : 'We’ll reply with'} availability, the
+                exact nightly price and answers to any questions.
               </p>
             </li>
             <li className="linocut-frame rounded-ui p-6">

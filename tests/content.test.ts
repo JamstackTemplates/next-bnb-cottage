@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { breakfastSections, validateBreakfast } from '../content/breakfast.ts';
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { houseRuleNotes, houseRules, validateHouseRules } from '../content/house-rules.ts';
 import { guidePlaces, validateLocalGuide } from '../content/local-guide.ts';
 import { roomImagePaths, roomPriceRange, rooms, validateRooms } from '../content/rooms.ts';
@@ -23,9 +23,10 @@ function collectFiles(dir: string, ext: RegExp): string[] {
 }
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone'] as const) {
+  for (const key of ['name', 'description', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
+  assert.ok(headline.trim(), 'headline: required');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
@@ -177,12 +178,16 @@ test('BedAndBreakfast JSON-LD derives from content and escapes closing script ta
   assert.equal(schema['@type'], 'BedAndBreakfast');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phoneSchema);
+  assert.equal(schema.description, business.description);
+  assert.equal(schema.telephone, business.phone || undefined);
   assert.equal(schema.checkinTime, business.times.checkIn);
   assert.equal(schema.checkoutTime, business.times.checkOut);
   assert.equal(schema.priceRange, roomPriceRange(rooms));
   assert.equal(schema.petsAllowed, true);
-  assert.equal(schema.address.postalCode, 'GL7 5NJ');
+  assert.equal(schema.address?.streetAddress, business.address?.streetAddress || undefined);
+  assert.equal(schema.address?.addressLocality, business.address?.addressLocality || undefined);
+  assert.equal(schema.address?.postalCode, business.address?.postalCode || undefined);
+  assert.equal(schema.address?.addressCountry, business.address?.addressCountry || undefined);
   assert.ok(schema.amenityFeature.length >= 7);
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };

@@ -40,7 +40,7 @@ npm start
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Cottage name, email, telephone, address, directions, check-in/out & breakfast times, daily phone hours and enquiry guidance |
+| `content/business.ts` | Homepage headline and introduction, host names, email, telephone, address, directions, check-in/out and breakfast times, phone hours, and enquiry guidance |
 | `content/rooms.ts` | The four rooms (prices, bed, sleeps, floor, `openForEnquiries`, features) and shared amenities |
 | `content/breakfast.ts` | Breakfast sections, dishes, supplements, dietary marks (`v`, `vg`, `gf-option`), `available` and `seasonal` flags |
 | `content/local-guide.ts` | Numbered pins (`mapPin`; on-foot places also `mapX`/`mapY` and optional short `mapLabel`), distances, notes and host tips |
@@ -52,6 +52,12 @@ npm start
 | `app/tailwind.input.css` | Light ("linen in the morning") and dark ("the garden after dusk") tokens, textures, casement motion and print styles |
 | `lib/structured-data.ts` | `BedAndBreakfast` JSON-LD derived from `content/business.ts` and `content/rooms.ts` |
 | `app/sitemap.ts` | Public routes included in `sitemap.xml` |
+
+The Jamstacks setup form fills in your website name, search description, time zone, homepage copy,
+host names and public contact details. Changing the address removes Bibury-specific directions and
+hides the example walking guide. To publish your own guide, update `content/local-guide.ts`,
+replace the painted map and its pin coordinates, and enable `showLocalGuide` in
+`content/business.ts`.
 
 ### Common owner edits
 

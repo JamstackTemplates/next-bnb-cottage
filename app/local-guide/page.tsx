@@ -1,20 +1,32 @@
 import type { Metadata } from 'next';
 import { LocalGuideExplorer } from '../../components/local-guide-explorer';
 import { PageHead } from '../../components/page-head';
+import { SiteLink } from '../../components/site-link';
+import { business, showLocalGuide } from '../../content/business';
 import { guidePlaces } from '../../content/local-guide';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Local guide',
-  description:
-    'Hand-drawn Bibury walking map and our ten favourite walks, villages, gardens and rainy-day shelters along the River Coln and nearby Cotswolds.',
+  description: showLocalGuide
+    ? 'A hand-drawn walking map and our favourite walks, villages, gardens and rainy-day shelters nearby.'
+    : 'Ask us for ideas for walks, day trips and things to do during your stay.',
   alternates: { canonical: absoluteUrl('/local-guide/') },
 };
 
 export default function LocalGuidePage() {
+  if (!showLocalGuide) {
+    return (
+      <PageHead eyebrow="Local guide" title="Ideas for your stay">
+        <p>Ask us for tips on walks, day trips and things to do nearby.</p>
+        <SiteLink href="/contact/" className="button button-quiet mt-5">Ask your hosts</SiteLink>
+      </PageHead>
+    );
+  }
+
   return (
     <>
-      <PageHead eyebrow="Around Bibury" title="Out of the gate and along the Coln">
+      <PageHead eyebrow={business.address?.addressLocality ? `Around ${business.address.addressLocality}` : 'Local guide'} title="Walks from the cottage">
         <p>
           Our favourite walks straight from the cottage door, plus a few short drives through the
           valley. Every numbered pin on the map matches the gazetteer below.

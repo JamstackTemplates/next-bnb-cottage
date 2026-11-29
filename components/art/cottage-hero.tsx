@@ -1,10 +1,10 @@
 import { asset } from '../../lib/paths';
 
 /**
- * Editorial gouache-and-ink illustration of Honeysuckle Cottage in Bibury:
+ * Editorial gouache-and-ink illustration of a stone cottage:
  * Cotswold honey-stone walls, stone-slate roof with two chimneys, arched ivy-green
  * stable door wreathed in climbing honeysuckle, glowing leaded casements, drystone
- * wall, hens on the flagstone path, old stone dovecote, River Coln and Arlington Row.
+ * wall, hens on the flagstone path, an old dovecote and a river.
  * Crossfades seamlessly between morning light and dusk dark-mode illustrations.
  */
 export function CottageHero({ className = 'w-full' }: { className?: string }) {
@@ -12,7 +12,7 @@ export function CottageHero({ className = 'w-full' }: { className?: string }) {
     <div className={`hero-illustration relative isolate ${className}`}>
       <img
         src={asset('/hero-light.webp')}
-        alt="Editorial gouache and ink illustration of Honeysuckle Cottage in Bibury, showing the 17th-century Cotswold stone walls, stone-slate roof, leaded casement windows, honeysuckle-wreathed green stable door, drystone garden wall, two hens on the flagstone path, stone dovecote and the River Coln with Arlington Row beyond."
+        alt="Gouache and ink illustration of a stone cottage with a green door, flowering honeysuckle and hens on the garden path."
         width={1600}
         height={1194}
         fetchPriority="high"

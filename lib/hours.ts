@@ -9,6 +9,26 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
@@ -57,14 +77,18 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) {
     return `Open now · until ${today.closes}`;
   }
+  const next = nextOpening(hours, local);
+  return next ? `Closed · ${next}` : 'Closed · see opening hours';
+}
+
+function nextOpening(hours: readonly OpeningHours[], { index, current }: { index: number; current: number }) {
   for (let offset = 0; offset <= 7; offset++) {
     const day = DAYS[(index + offset) % 7];
     const entry = hours.find(value => value.day === day)!;
     if (entry.opens && (offset > 0 || current < minutes(entry.opens))) {
-      return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+      return `opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
     }
   }
-  return 'Closed · see opening hours';
 }
 
 export interface PhoneLineStatus {
@@ -72,7 +96,19 @@ export interface PhoneLineStatus {
   label: string;
 }
 
-export const PHONE_LINE_NEUTRAL = 'Phone daily 8am–8pm (UK time)';
+export function dailyPhoneHours(hours: readonly OpeningHours[]): string {
+  const first = hours[0];
+  return first?.opens && first.closes && hours.every(({ opens, closes }) =>
+    opens === first.opens && closes === first.closes)
+    ? `${first.opens}–${first.closes}`
+    : '';
+}
+
+export function phoneHoursLabel(hours: readonly OpeningHours[]): string {
+  const daily = dailyPhoneHours(hours);
+  if (daily) return `Phone daily ${daily}`;
+  return hours.length ? 'Phone hours vary by day' : 'Phone enquiries';
+}
 
 /** Cottage phone-line status computed in the configured IANA time zone. */
 export function phoneLineStatus(
@@ -80,13 +116,15 @@ export function phoneLineStatus(
   timeZone: string,
   now = new Date(),
 ): PhoneLineStatus {
-  if (!timeZone) return { open: null, label: PHONE_LINE_NEUTRAL };
+  const neutral = { open: null, label: phoneHoursLabel(hours) };
+  if (!hours.length || !timeZone) return neutral;
   validateHours(hours);
   const local = localClock(timeZone, now);
-  if (!local) return { open: null, label: PHONE_LINE_NEUTRAL };
+  if (!local) return neutral;
   const today = hours.find(entry => entry.day === DAYS[local.index])!;
   if (today.opens && today.closes && local.current >= minutes(today.opens) && local.current < minutes(today.closes)) {
     return { open: true, label: 'Phone answered now' };
   }
-  return { open: false, label: 'Phone line opens at 8am — email any time' };
+  const next = nextOpening(hours, local);
+  return { open: false, label: next ? `Phone line ${next} · email any time` : 'Phone line closed · email any time' };
 }

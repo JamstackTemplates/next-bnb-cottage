@@ -1,4 +1,5 @@
-import { business } from '../content/business';
+import { business, hosts, showLocalGuide } from '../content/business';
+import { mapDirectionsUrl } from '../lib/maps';
 import { StoneCourse } from './art/dividers';
 import { FlowerMark } from './art/honeysuckle-vine';
 import { OpenBadge } from './open-badge';
@@ -7,7 +8,7 @@ import { SiteLink } from './site-link';
 const FOOTER_LINKS = [
   { href: '/rooms/', label: 'Rooms' },
   { href: '/breakfast/', label: 'Breakfast' },
-  { href: '/local-guide/', label: 'Local guide' },
+  ...(showLocalGuide ? [{ href: '/local-guide/', label: 'Local guide' }] : []),
   { href: '/house-rules/', label: 'House rules' },
   { href: '/contact/', label: 'Enquire' },
 ] as const;
@@ -24,25 +25,36 @@ export function SiteFooter() {
               <FlowerMark className="h-8 w-8 shrink-0" />
               <p className="font-display text-2xl text-ivy-ink">{business.name}</p>
             </div>
-            <address className="mt-4 not-italic text-sm leading-relaxed text-ivy-muted">
-              {business.address.formatted}
-            </address>
-            <p className="mt-3 text-sm leading-relaxed text-ivy-muted">
-              Two minutes’ walk upstream from Arlington Row beside the River Coln.
-            </p>
+            {business.address && (
+              <address className="mt-4 not-italic text-sm leading-relaxed text-ivy-muted">
+                {business.address.formatted}
+              </address>
+            )}
+            {business.address && (
+              <p className="mt-3 text-sm">
+                <a
+                  className="text-ivy-ink underline hover:text-ivy-butter"
+                  href={mapDirectionsUrl(business.address.formatted)}
+                >
+                  Get directions
+                </a>
+              </p>
+            )}
             <p className="mt-4 flex flex-col gap-1 text-sm">
               <a
-                className="text-ivy-butter underline decoration-ivy-butter/50 hover:decoration-ivy-butter"
+                className="wrap-anywhere text-ivy-butter underline decoration-ivy-butter/50 hover:decoration-ivy-butter"
                 href={`mailto:${business.email}`}
               >
                 {business.email}
               </a>
-              <a
-                className="text-ivy-ink hover:text-ivy-butter"
-                href={`tel:${business.phoneSchema.replace(/[^\d+]/g, '')}`}
-              >
-                {business.phone}
-              </a>
+              {business.phone && (
+                <a
+                  className="text-ivy-ink hover:text-ivy-butter"
+                  href={business.phoneHref}
+                >
+                  {business.phone}
+                </a>
+              )}
             </p>
           </div>
 
@@ -70,9 +82,11 @@ export function SiteFooter() {
               </div>
             </dl>
             <p className="mt-3 text-xs text-ivy-muted">{business.times.closedNote}</p>
-            <div className="mt-4">
-              <OpenBadge hours={business.phoneHours} onDark />
-            </div>
+            {business.phone && business.phoneHours.length > 0 && (
+              <div className="mt-4">
+                <OpenBadge hours={business.phoneHours} onDark />
+              </div>
+            )}
           </div>
 
           {/* Column 3: Navigation */}
@@ -93,7 +107,7 @@ export function SiteFooter() {
               ))}
             </ul>
             <p className="mt-6 text-xs leading-relaxed text-ivy-muted">
-              Enquiries are answered by email from {business.hosts}. No payment is taken on this website.
+              Enquiries are answered by email{hosts && ` from ${hosts}`}. No payment is taken on this website.
             </p>
           </div>
         </div>
@@ -101,7 +115,7 @@ export function SiteFooter() {
         <div className="border-t border-ivy-line">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5 text-xs text-ivy-muted">
             <p>
-              {business.name} · Bibury, Gloucestershire
+              {business.name}{business.location && ` · ${business.location}`}
             </p>
             <span title="Made with love by jamstacks.net">
               with{' '}

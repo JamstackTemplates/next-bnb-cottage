@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BreakfastItem } from '../content/breakfast';
-import type { Business } from '../content/business';
+import { business } from '../content/business';
 import type { GuidePlace } from '../content/local-guide';
 import { formatPlaceDistance, guideCategoryLabels } from '../content/local-guide';
 import type { Room } from '../content/rooms';
@@ -58,14 +58,14 @@ function HeroKicker({ children }: ChildrenProps) {
 
 function HeroHeading({ children }: ChildrenProps) {
   return (
-    <h1 className="mt-2 font-display text-[clamp(2.15rem,4.6vw,3.7rem)] leading-[1.05] text-ink">
+    <h1 className="mt-2 wrap-anywhere font-display text-[clamp(2.15rem,4.6vw,3.7rem)] leading-[1.05] text-ink">
       {children}
     </h1>
   );
 }
 
 function HeroIntro({ children }: ChildrenProps) {
-  return <p className="mt-4 max-w-[36ch] text-[1.05rem] leading-relaxed text-muted">{children}</p>;
+  return <p className="mt-4 max-w-[36ch] whitespace-pre-line wrap-anywhere text-[1.05rem] leading-relaxed text-muted">{children}</p>;
 }
 
 function HeroActions({ children }: ChildrenProps) {
@@ -204,7 +204,7 @@ export function BreakfastTeaser({
             <div className="stitched-border p-4 sm:p-5">
               <MenuCardVignette className="mx-auto h-14 w-40" />
               <p className="mt-2 text-center font-sc text-xs tracking-[0.16em] text-muted">
-                MORNING TABLE · BIBURY
+                Morning table{business.address?.addressLocality && ` · ${business.address.addressLocality}`}
               </p>
               <p className="mt-1 text-center font-display text-2xl text-ink">
                 Garden Room Breakfast
@@ -257,7 +257,7 @@ export function HostsNote({
           <div className="mt-5 space-y-4 text-[1.02rem] leading-relaxed text-muted">
             {children}
           </div>
-          <p className="mt-6 font-hand text-3xl text-primary-ink">{signature}</p>
+          {signature && <p className="mt-6 font-hand text-3xl text-primary-ink">{signature}</p>}
         </div>
         <div className="mt-10">
           <HedgeRow />
@@ -338,14 +338,12 @@ export function FindingUsSection({
   ctaHeading,
   ctaText,
   ctaLabel,
-  business,
 }: {
   kicker: ReactNode;
   heading: ReactNode;
   ctaHeading: ReactNode;
   ctaText: ReactNode;
   ctaLabel: ReactNode;
-  business: Business;
 }) {
   return (
     <>
@@ -353,24 +351,27 @@ export function FindingUsSection({
       <section className="linen-band reveal-section py-16">
         <div className="wrap grid items-start gap-8 lg:grid-cols-12">
           {/* Printed notice box */}
-          <div className="linocut-frame rounded-ui p-6 sm:p-8 lg:col-span-5">
+          <div className={`linocut-frame rounded-ui p-6 sm:p-8 ${business.address ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
             <p className="kicker">{kicker}</p>
             <h2 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] text-ink">
               {heading}
             </h2>
-            <address className="mt-4 not-italic text-ink">{business.address.formatted}</address>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{business.directionsSummary}</p>
+            {business.address && (
+              <address className="mt-4 not-italic text-ink">{business.address.formatted}</address>
+            )}
+            {business.address && business.directionsSummary && (
+              <p className="mt-3 text-sm leading-relaxed text-muted">{business.directionsSummary}</p>
+            )}
 
             <div className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-              <p>
-                <span className="font-sc text-xs tracking-[0.1em] text-muted">TELEPHONE </span>
-                <a
-                  className="text-link ml-1"
-                  href={`tel:${business.phoneSchema.replace(/[^\d+]/g, '')}`}
-                >
-                  {business.phone}
-                </a>
-              </p>
+              {business.phone && (
+                <p>
+                  <span className="font-sc text-xs tracking-[0.1em] text-muted">TELEPHONE </span>
+                  <a className="text-link ml-1" href={business.phoneHref}>
+                    {business.phone}
+                  </a>
+                </p>
+              )}
               <p>
                 <span className="font-sc text-xs tracking-[0.1em] text-muted">EMAIL </span>
                 <a className="text-link ml-1 wrap-anywhere" href={`mailto:${business.email}`}>
@@ -381,21 +382,25 @@ export function FindingUsSection({
                 Check-in {business.times.checkIn}–{business.times.checkInEnd} · Check-out by{' '}
                 {business.times.checkOut}
               </p>
-              <div className="pt-1">
-                <OpenBadge hours={business.phoneHours} />
-              </div>
+              {business.phone && business.phoneHours.length > 0 && (
+                <div className="pt-1">
+                  <OpenBadge hours={business.phoneHours} />
+                </div>
+              )}
             </div>
           </div>
 
           {/* Stone-edged GoogleMap frame */}
-          <div className="rounded-ui border-4 border-stone bg-stone p-1.5 shadow-[4px_4px_0_var(--ink)] lg:col-span-7">
-            <div className="border-2 border-ink bg-surface">
-              <GoogleMap
-                address={business.address.formatted}
-                title="Map to Honeysuckle Cottage, The Street, Bibury"
-              />
+          {business.address && (
+            <div className="rounded-ui border-4 border-stone bg-stone p-1.5 shadow-[4px_4px_0_var(--ink)] lg:col-span-7">
+              <div className="border-2 border-ink bg-surface">
+                <GoogleMap
+                  address={business.address.formatted}
+                  title={`Map to ${business.name}`}
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

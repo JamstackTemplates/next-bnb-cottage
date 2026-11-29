@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { business } from '../../content/business';
 import type { GuideCategory, GuidePlace } from '../../content/local-guide';
 import { asset } from '../../lib/paths';
 
@@ -6,7 +7,7 @@ import { asset } from '../../lib/paths';
 export const MAP_IMAGE_WIDTH = 1376;
 export const MAP_IMAGE_HEIGHT = 768;
 
-/** Where Honeysuckle Cottage sits on the painted map, as 0–100 percentages. */
+/** Where the cottage sits on the painted map, as 0–100 percentages. */
 const COTTAGE = { x: 48.7, y: 26 };
 
 /** Labels near the right edge flip to the left of their pin so they stay on the map. */
@@ -43,7 +44,7 @@ export function WalkingMap({
     <div
       className={`walking-map relative isolate overflow-hidden ${compact ? 'walking-map-compact' : ''} ${className}`}
       role="img"
-      aria-label={`Painted walking map of Bibury and the River Coln showing Honeysuckle Cottage and numbered pins for ${onFoot
+      aria-label={`Painted walking map showing ${business.name} and numbered pins for ${onFoot
         .map((p) => `${p.mapPin} ${p.name}`)
         .join(', ')}.`}
     >
@@ -68,7 +69,7 @@ export function WalkingMap({
 
       <div className="absolute inset-0" aria-hidden="true">
         <span className="map-home" style={at(COTTAGE.x, COTTAGE.y)}>
-          Honeysuckle Cottage
+          {business.shortName}
         </span>
 
         {onFoot.map((place) => {

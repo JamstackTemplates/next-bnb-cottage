@@ -1,29 +1,33 @@
-import { business } from '../content/business.ts';
+import { business, shareImage } from '../content/business.ts';
 import { amenities, anyDogsAllowed, roomPriceRange, rooms } from '../content/rooms.ts';
 import { absoluteUrl } from './paths.ts';
 
 /** BedAndBreakfast structured data derived from typed cottage content. */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
-  const image = url ? `${url}og.png` : undefined;
+  const image = url ? `${url}${shareImage.path}` : undefined;
+
+  const { address, phone } = business;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BedAndBreakfast',
     name: business.name,
-    description: business.introduction,
+    description: business.description,
     email: business.email,
-    telephone: business.phoneSchema,
+    ...(phone ? { telephone: phone } : {}),
     ...(url ? { url } : {}),
     ...(image ? { image } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.streetAddress,
-      addressLocality: business.address.addressLocality,
-      addressRegion: business.address.addressRegion,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.addressCountry,
-    },
+    ...(address ? {
+      address: {
+        '@type': 'PostalAddress',
+        ...(address.streetAddress ? { streetAddress: address.streetAddress } : {}),
+        ...(address.addressLocality ? { addressLocality: address.addressLocality } : {}),
+        ...(address.addressRegion ? { addressRegion: address.addressRegion } : {}),
+        ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+        ...(address.addressCountry ? { addressCountry: address.addressCountry } : {}),
+      },
+    } : {}),
     checkinTime: business.times.checkIn,
     checkoutTime: business.times.checkOut,
     petsAllowed: anyDogsAllowed(rooms),

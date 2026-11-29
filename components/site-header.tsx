@@ -1,12 +1,12 @@
 import { DarkModeToggle } from 'jamstacks';
-import { business } from '../content/business';
+import { business, showLocalGuide } from '../content/business';
 import { FlowerMark } from './art/honeysuckle-vine';
 import { SiteLink } from './site-link';
 
 const NAV_LINKS = [
   { href: '/rooms/', label: 'Rooms' },
   { href: '/breakfast/', label: 'Breakfast' },
-  { href: '/local-guide/', label: 'Local guide' },
+  ...(showLocalGuide ? [{ href: '/local-guide/', label: 'Local guide' }] : []),
   { href: '/house-rules/', label: 'House rules' },
 ] as const;
 
@@ -16,15 +16,15 @@ export function SiteHeader() {
       <div className="wrap flex min-h-20 items-center justify-between gap-3 py-3">
         <SiteLink
           href="/"
-          className="group flex items-center gap-3 no-underline hover:no-underline"
+          className="group flex min-w-0 items-center gap-3 no-underline hover:no-underline"
         >
           <FlowerMark className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:rotate-6" />
-          <span className="flex flex-col">
-            <span className="font-display text-[1.4rem] leading-none text-ink sm:text-[1.65rem]">
+          <span className="flex min-w-0 flex-col">
+            <span className="wrap-anywhere font-display text-[1.4rem] leading-none text-ink sm:text-[1.65rem]">
               {business.shortName}
             </span>
             <span className="mt-0.5 font-sc text-[0.78rem] tracking-[0.14em] text-muted">
-              {business.placeLine}
+              B&amp;B{business.address?.addressLocality && ` · ${business.address.addressLocality}`}
             </span>
           </span>
         </SiteLink>
@@ -32,7 +32,7 @@ export function SiteHeader() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main"
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden shrink-0 items-center gap-5 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <SiteLink
@@ -57,7 +57,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile disclosure menu (works with or without JS) */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <div className="no-print">
             <DarkModeToggle />
           </div>
